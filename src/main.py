@@ -1,14 +1,17 @@
 from typing import Annotated
 from fastapi import APIRouter, Depends, FastAPI
 
-from core.configuration import Settings, get_settings
+from src.core.security import oauth2_scheme
+from src.modules.users.controllers.router import users_router
+from src.modules.teams.controllers.router import teams_router
+from src.modules.auth.controllers.router import auth_router
 
 app = FastAPI()
 
-app_router = APIRouter(prefix='/api/v1')
+protected_router = APIRouter(dependencies=[Depends(oauth2_scheme)])
 
-# Add module routers in here
+protected_router.include_router(users_router)
+protected_router.include_router(teams_router)
 
-##
-
-app.include_router(app_router)
+app.include_router(auth_router)  # public
+app.include_router(protected_router, prefix="/api/v1")

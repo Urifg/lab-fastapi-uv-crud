@@ -6,7 +6,7 @@ services:
     container_name: app_backend
     restart: unless-stopped
     depends_on:
-      - postgres
+      - db
     environment:
       DB_HOST: db
       DB_PORT: 5432
